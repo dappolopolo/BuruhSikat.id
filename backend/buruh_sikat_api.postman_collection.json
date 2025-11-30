@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Buruh Sikat API",
+    "description": "API Collection untuk aplikasi Buruh Sikat - Layanan Cuci Sepatu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Get All Services",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/services",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "services"]
+        }
+      }
+    },
+    {
+      "name": "Get Service by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/services/s1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "services", "s1"]
+        }
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"U1234567890\",\n  \"serviceId\": \"s1\",\n  \"serviceName\": \"Deep Clean\",\n  \"servicePrice\": 25000,\n  \"quantity\": 2,\n  \"totalPrice\": 50000,\n  \"pickupAddress\": \"Jl. Kaliurang KM 5, Sleman, Yogyakarta\",\n  \"pickupLatitude\": -7.7500,\n  \"pickupLongitude\": 110.4100,\n  \"notes\": \"Tolong jemput siang ya\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "orders"]
+        }
+      }
+    },
+    {
+      "name": "Get User Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/orders/user/U1234567890",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "orders", "user", "U1234567890"]
+        }
+      }
+    },
+    {
+      "name": "Get Order by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/orders/ORD1234567890",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "orders", "ORD1234567890"]
+        }
+      }
+    },
+    {
+      "name": "Update Order Status - Dijemput",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"dijemput\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/orders/ORD1234567890/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "orders", "ORD1234567890", "status"]
+        }
+      }
+    },
+    {
+      "name": "Update Order Status - Diproses",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"diproses\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/orders/ORD1234567890/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "orders", "ORD1234567890", "status"]
+        }
+      }
+    },
+    {
+      "name": "Update Order Status - Selesai",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"selesai\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/orders/ORD1234567890/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "orders", "ORD1234567890", "status"]
+        }
+      }
+    }
+  ]
+}
